@@ -61,7 +61,7 @@ export function PricingSection() {
         <PricingCard
           title="Premium"
           description="For comprehensive contract analysis"
-          price="$100"
+          price="₹1"
           highlight
           period="/lifetime"
           features={[

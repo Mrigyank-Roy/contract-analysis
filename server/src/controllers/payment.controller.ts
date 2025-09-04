@@ -20,7 +20,7 @@ export const createCheckoutSession = async (req: Request, res: Response) => {
             product_data: {
               name: "Lifetime Subscription",
             },
-            unit_amount: 1000, // $10
+            unit_amount: 100,
           },
           quantity: 1,
         },

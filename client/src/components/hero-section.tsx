@@ -73,13 +73,15 @@ export function HeroSection() {
             contracts in no time.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button
-              className="inline-flex items-center justify-center text-lg"
-              size={"lg"}
-            >
-              Get Started
-              <ArrowRight className="ml-2 size-5" />
-            </Button>
+            <Link href="/dashboard">
+              <Button
+                className="inline-flex items-center justify-center text-lg"
+                size={"lg"}
+              >
+                Get Started
+                <ArrowRight className="ml-2 size-5" />
+              </Button>
+            </Link>
             <Button
               className="inline-flex items-center justify-center text-lg"
               size={"lg"}
