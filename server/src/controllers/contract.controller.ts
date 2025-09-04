@@ -38,20 +38,40 @@ export const detectAndConfirmContractType = async (
   }
 
   try {
+    console.log("Step 1: File received. Storing in Redis...");
     const fileKey = `file:${user._id}:${Date.now()}`;
     await redis.set(fileKey, req.file.buffer);
-
     await redis.expire(fileKey, 3600); // 1 hour
+    console.log("Step 1 Complete: File stored in Redis.");
 
+    console.log("Step 2: Extracting text from PDF...");
     const pdfText = await extractTextFromPDF(fileKey);
+    console.log("Step 2 Complete: Text extracted from PDF.");
+
+    console.log("Step 3: Detecting contract type...");
     const detectedType = await detectContractType(pdfText);
+    console.log("Step 3 Complete: Contract type detected.");
 
     await redis.del(fileKey);
 
     res.json({ detectedType });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Failed to detect contract type" });
+    console.error("Error in detectAndConfirmContractType:", error);
+    if (error instanceof Error) {
+      res
+        .status(500)
+        .json({
+          error: "Failed to detect contract type",
+          message: error.message,
+        });
+    } else {
+      res
+        .status(500)
+        .json({
+          error: "Failed to detect contract type",
+          message: "An unknown error occurred",
+        });
+    }
   }
 };
 
@@ -91,7 +111,7 @@ export const analyzeContract = async (req: Request, res: Response) => {
       contractType,
       ...(analysis as Partial<IContractAnalysis>),
       language: "en",
-      aiModel: "gemini-pro",
+      aiModel: "gemini-1.5-flash",
     });
 
     res.json(savedAnalysis);

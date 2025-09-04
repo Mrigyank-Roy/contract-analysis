@@ -1,5 +1,6 @@
 import { api } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 
 export const useCurrentUser = () => {
   const {
@@ -13,6 +14,9 @@ export const useCurrentUser = () => {
         const response = await api.get("/auth/current-user");
         return response.data;
       } catch (error) {
+        if (error instanceof AxiosError && error.response?.status === 401) {
+          return null;
+        }
         console.error(error);
         return null;
       }

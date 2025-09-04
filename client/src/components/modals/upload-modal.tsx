@@ -4,7 +4,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
 import { useContractStore } from "@/store/zustand";
@@ -319,7 +318,15 @@ export function UploadModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent>{renderContent()}</DialogContent>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Upload and Analyze Contract</DialogTitle>
+          <DialogDescription>
+            Upload a PDF of your contract to have it analyzed by our AI.
+          </DialogDescription>
+        </DialogHeader>
+        {renderContent()}
+      </DialogContent>
     </Dialog>
   );
 }

@@ -2,7 +2,7 @@ import redis from "../config/redis";
 import { getDocument } from "pdfjs-dist";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const AI_MODEL = "gemini-pro";
+const AI_MODEL = "gemini-1.5-flash";
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
 const aiModel = genAI.getGenerativeModel({ model: AI_MODEL });
 
@@ -112,7 +112,7 @@ export const analyzeContractWithAI = async (
     3. A brief summary of the contract
     4. An overall score from 1 to 100, with 100 being the highest. This score represents the overall favorability of the contract based on the identified risks and opportunities.
 
-     {
+      {
       "risks": [{"risk": "Risk description", "explanation": "Brief explanation"}],
       "opportunities": [{"opportunity": "Opportunity description", "explanation": "Brief explanation"}],
       "summary": "Brief summary of the contract",
